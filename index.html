@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Кирилла Хабарова | Новогоднее</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Светлая тема - Дед Мороз */
+            --light-bg: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+            --light-text: #0d47a1;
+            --light-primary: #d32f2f;
+            --light-secondary: #388e3c;
+            --light-card: rgba(255, 255, 255, 0.9);
+            --light-header: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            --light-footer: linear-gradient(135deg, #1b5e20 0%, #388e3c 100%);
+            --light-accent: #ff9800;
+            --light-shadow: rgba(0, 0, 0, 0.1);
+            --light-snow: #ffffff;
+
+            /* Тёмная тема - Гринч */
+            --dark-bg: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            --dark-text: #e0e1dd;
+            --dark-primary: #2d936c;
+            --dark-secondary: #aa3c3c;
+            --dark-card: rgba(41, 51, 71, 0.9);
+            --dark-header: linear-gradient(135deg, #2d936c 0%, #1a4731 100%);
+            --dark-footer: linear-gradient(135deg, #3c1642 0%, #1a1a2e 100%);
+            --dark-accent: #ff6b6b;
+            --dark-shadow: rgba(0, 0, 0, 0.3);
+            --dark-snow: #5ce1e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: var(--light-bg);
+            color: var(--light-text);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.dark-theme {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* Снежинки */
+        .snowflake {
+            position: absolute;
+            background-color: var(--light-snow);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+            z-index: 1000;
+        }
+
+        body.dark-theme .snowflake {
+            background-color: var(--dark-snow);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            background: var(--light-header);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px var(--light-shadow);
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-theme header {
+            background: var(--dark-header);
+            box-shadow: 0 4px 12px var(--dark-shadow);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9800, #ffeb3b, #4caf50, #2196f3);
+            animation: rainbow 5s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hero-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Main content */
+        main {
+            padding: 40px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            background: var(--light-card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px var(--light-shadow);
+            border-left: 8px solid var(--light-primary);
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-theme .section {
+            background: var(--dark-card);
+            box-shadow: 0 8px 20px var(--dark-shadow);
+            border-left: 8px solid var(--dark-primary);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--light-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+
+        body.dark-theme h2 {
+            color: var(--dark-primary);
+        }
+
+        h3 {
+            color: var(--light-secondary);
+            margin: 15px 0 10px;
+            font-size: 1.4rem;
+        }
+
+        body.dark-theme h3 {
+            color: var(--dark-secondary);
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-theme .skill-card {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--light-primary);
+            margin-bottom: 10px;
+        }
+
+        body.dark-theme .skill-card i {
+            color: var(--dark-primary);
+        }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quality {
+            background: var(--light-primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-theme .quality {
+            background: var(--dark-primary);
+        }
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hobby {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 152, 0, 0.1);
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--light-accent);
+        }
+
+        body.dark-theme .hobby {
+            background: rgba(255, 107, 107, 0.1);
+            border: 2px solid var(--dark-accent);
+        }
+
+        .dreams {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .dream {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--light-secondary);
+        }
+
+        body.dark-theme .dream {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1));
+            border: 2px solid var(--dark-secondary);
+        }
+
+        .dream-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--light-accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        body.dark-theme .dream-number {
+            background: var(--dark-accent);
+        }
+
+        /* Контакты */
+        .contact-section {
+            background: linear-gradient(135deg, var(--light-primary), var(--light-secondary)) !important;
+            color: white;
+            text-align: center;
+        }
+
+        body.dark-theme .contact-section {
+            background: linear-gradient(135deg, var(--dark-primary), var(--dark-secondary)) !important;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .phone-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .phone-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-link i {
+            font-size: 2rem;
+        }
+
+        .contact-text {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light-footer);
+            color: white;
+            padding: 30px 0;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        body.dark-theme footer {
+            background: var(--dark-footer);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .author {
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .new-year-decor {
+            font-size: 2rem;
+            margin-top: 10px;
+            animation: sparkle 1.5s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .phone-link {
+                font-size: 1.2rem;
+                padding: 15px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 20px;
+            }
+
+            .skills-grid,
+            .dreams {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .phone-link {
+                font-size: 1rem;
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .phone-link i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="light-theme">
+    <!-- Снежинки -->
+    <div id="snowflakes"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="hero.png" alt="Кирилл Хабаров" class="hero-img"
+                        onerror="this.src='https://via.placeholder.com/100/FF0000/FFFFFF?text=KH'">
+                    <h1>Кирилл Хабаров</h1>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li><a href="#about"><i class="fas fa-user"></i> Обо мне</a></li>
+                        <li><a href="#skills"><i class="fas fa-code"></i> Навыки</a></li>
+                        <li><a href="#hobbies"><i class="fas fa-gamepad"></i> Увлечения</a></li>
+                        <li><a href="#dreams"><i class="fas fa-star"></i> Мечты</a></li>
+                        <li><a href="#contact"><i class="fas fa-phone"></i> Контакты</a></li>
+                    </ul>
+                </nav>
+
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i> Тёмная тема
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+        <section id="about" class="section">
+            <h2><i class="fas fa-tree"></i> Обо мне</h2>
+            <p>Привет! Меня зовут <strong>Кирилл Хабаров</strong>. Мне 10 лет, я из города
+                <strong>Каменск-Уральский</strong>.</p>
+            <p>Я учусь в школе программирования <strong>«KiberOne»</strong> и увлечён всем, что связано с современными
+                технологиями. Я считаю, что будущее создаётся уже сегодня, и я хочу быть одним из его творцов. Мне
+                нравится учиться новому, ставить цели и достигать их.</p>
+
+            <h3>Мои качества:</h3>
+            <div class="qualities">
+                <div class="quality">Дружелюбный</div>
+                <div class="quality">Трудолюбивый</div>
+                <div class="quality">Умный</div>
+                <div class="quality">Ответственный</div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2><i class="fas fa-graduation-cap"></i> Мои навыки и технологии</h2>
+            <p>В школе KiberOne я освоил интересные и важные направления:</p>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>Vibe Coding and AI</h3>
+                    <p>Умею создавать проекты в визуальной среде, понимаю основы искусственного интеллекта и как с ним
+                        работать.</p>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fas fa-server"></i>
+                    <h3>Яндекс Серверы</h3>
+                    <p>Знаком с облачными технологиями, понимаю, как размещать и запускать проекты в интернете.</p>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Нейросети</h3>
+                    <p>Изучаю, как работают современные нейросети, и умею с ними взаимодействовать для решения задач.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Цифровая база школьника</h3>
+                    <p>Получил опыт работы с цифровыми образовательными платформами и данными.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hobbies" class="section">
+            <h2><i class="fas fa-heart"></i> Мои увлечения</h2>
+            <p>Моя жизнь — это не только компьютер! Я активно занимаюсь разными видами деятельности:</p>
+
+            <div class="hobbies">
+                <div class="hobby">
+                    <i class="fas fa-swimmer"></i>
+                    <span>Плавание</span>
+                </div>
+                <div class="hobby">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>Программирование</span>
+                </div>
+                <div class="hobby">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Видеоигры</span>
+                </div>
+                <div class="hobby">
+                    <i class="fas fa-futbol"></i>
+                    <span>Спорт</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="dreams" class="section">
+            <h2><i class="fas fa-gift"></i> Мои мечты и цели</h2>
+            <p>Я мечтаю о многом, и это помогает мне двигаться вперёд:</p>
+
+            <div class="dreams">
+                <div class="dream">
+                    <div class="dream-number">1</div>
+                    <h3>IT-специалист</h3>
+                    <p>Стать отличным специалистом в сфере IT и технологий.</p>
+                </div>
+
+                <div class="dream">
+                    <div class="dream-number">2</div>
+                    <h3>Путешествия</h3>
+                    <p>Путешествовать по миру, открывать новые страны и культуру в интересных отпусках.</p>
+                </div>
+
+                <div class="dream">
+                    <div class="dream-number">3</div>
+                    <h3>Друзья</h3>
+                    <p>Окружить себя верными и хорошими друзьями, с которыми можно делиться успехами.</p>
+                </div>
+
+                <div class="dream">
+                    <div class="dream-number">4</div>
+                    <h3>Большой дом</h3>
+                    <p>В будущем иметь уютный большой дом для своей семьи.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <h2><i class="fas fa-phone"></i> Мои контакты</h2>
+            <p class="contact-text">Вы можете связаться со мной по телефону. Я всегда рад новым знакомствам и интересным
+                проектам!</p>
+
+            <div class="contact-info">
+                <a href="tel:+79049853810" class="phone-link">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+7 904 985 38 10</span>
+                </a>
+
+                <div class="contact-details">
+                    <p><i class="fas fa-map-marker-alt"></i> Город: Каменск-Уральский</p>
+                    <p><i class="fas fa-graduation-cap"></i> Место учёбы: Школа программирования KiberOne</p>
+                    <p><i class="fas fa-user-graduate"></i> Возраст: 10 лет</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    <p>© 2025 Портфолио Кирилла Хабарова. Каменск-Уральский. Все права защищены.</p>
+                    <p>С Новым 2025 годом! Пусть сбудутся все мечты!</p>
+                </div>
+
+                <div class="author">
+                    <p>Сайт создан: Кирилл Хабаров, ученик школы программирования KiberOne</p>
+                </div>
+
+                <div class="new-year-decor">
+                    ✨ 🎄 🎅 🤶 🎁 ⛄ ✨
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Проверяем сохраненную тему
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'dark') {
+            enableDarkTheme();
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-theme')) {
+                enableLightTheme();
+            } else {
+                enableDarkTheme();
+            }
+        });
+
+        function enableDarkTheme() {
+            body.classList.add('dark-theme');
+            themeIcon.className = 'fas fa-sun';
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Светлая тема';
+            localStorage.setItem('portfolio-theme', 'dark');
+
+            // Меняем снежинки на зелёные (стиль Гринча)
+            updateSnowflakes(true);
+        }
+
+        function enableLightTheme() {
+            body.classList.remove('dark-theme');
+            themeIcon.className = 'fas fa-moon';
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i> Тёмная тема';
+            localStorage.setItem('portfolio-theme', 'light');
+
+            // Меняем снежинки на белые (стиль Деда Мороза)
+            updateSnowflakes(false);
+        }
+
+        // Создание снежинок
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+
+                // Случайный размер
+                const size = Math.random() * 10 + 5;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+
+                // Начальная позиция
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                snowflake.style.top = `${Math.random() * 100}vh`;
+
+                // Скорость падения
+                const fallSpeed = Math.random() * 3 + 2;
+                const swaySpeed = Math.random() * 5 + 2;
+                const swayDistance = Math.random() * 50 + 20;
+
+                // Анимация
+                snowflake.style.animation = `
+                    fall ${fallSpeed}s linear infinite,
+                    sway ${swaySpeed}s ease-in-out infinite alternate
+                `;
+
+                // Ключевые кадры для анимации
+                const styleSheet = document.styleSheets[0];
+                styleSheet.insertRule(`
+                    @keyframes fall {
+                        to {
+                            transform: translateY(100vh) translateX(${Math.random() > 0.5 ? swayDistance : -swayDistance}px);
+                        }
+                    }
+                `, styleSheet.cssRules.length);
+
+                styleSheet.insertRule(`
+                    @keyframes sway {
+                        from {
+                            transform: translateX(0);
+                        }
+                        to {
+                            transform: translateX(${swayDistance}px);
+                        }
+                    }
+                `, styleSheet.cssRules.length);
+
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Обновление цвета снежинок при смене темы
+        function updateSnowflakes(isDark) {
+            const snowflakes = document.querySelectorAll('.snowflake');
+            snowflakes.forEach(snowflake => {
+                if (isDark) {
+                    snowflake.style.backgroundColor = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--dark-snow').trim();
+                } else {
+                    snowflake.style.backgroundColor = getComputedStyle(document.documentElement)
+                        .getPropertyValue('--light-snow').trim();
+                }
+            });
+        }
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Новогоднее сообщение при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log("%c🎄 С Новым 2025 годом! 🎁", "color: #ff0000; font-size: 18px; font-weight: bold;");
+                console.log("%cПусть все твои мечты сбудутся, Кирилл! ✨", "color: #388e3c; font-size: 14px;");
+                console.log("%cТелефон для связи: +7 904 985 38 10 📱", "color: #2196f3; font-size: 14px;");
+            }, 1000);
+        });
+
+        // Инициализация снежинок после загрузки страницы
+        window.addEventListener('DOMContentLoaded', createSnowflakes);
+
+        // Анимация для контактного номера
+        const phoneLink = document.querySelector('.phone-link');
+        if (phoneLink) {
+            phoneLink.addEventListener('click', function (e) {
+                // Создаем эффект "звонка" при клике
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.05)';
+                }, 150);
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+
+                // Логирование в консоль
+                console.log('Вы позвоните Кириллу по номеру: +7 904 985 38 10');
+            });
+        }
+    </script>
+</body>
+
+</html>
+/html>
